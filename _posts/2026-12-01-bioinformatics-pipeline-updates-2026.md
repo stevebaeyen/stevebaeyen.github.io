@@ -13,6 +13,8 @@ Over the past months I have been revisiting several of my bacterial-genomics Sna
 
 A substantial part of that work has focused on my Illumina bacterial genome assembly pipeline, but the same principles are now being applied across my Nanopore and other genomics workflows.
 
+![Genomics workflows for Illumina, Nanopore, and phage data, from Snakemake assembly through quality control and reporting](/assets/img/pipeline_updates.png)
+
 ## A major refresh of the Illumina bacterial assembly pipeline
 
 The Illumina workflow has gradually evolved from an assembly script into a fairly complete bacterial genome assembly and QC pipeline. It combines raw-read QC and trimming, bacterial genome assembly, assembly QC, taxonomic verification, and automated reporting.
