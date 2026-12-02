@@ -77,7 +77,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy_first.outputs.page_url || steps.deploy_second.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v5
@@ -115,8 +115,32 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
       - name: Deploy to GitHub Pages 🚀
         if: github.event_name != 'pull_request'
+        id: deploy_first
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      # Artifact listings can lag behind uploads: actions/deploy-pages#451.
+      - name: Wait before retry 1
+        if: github.event_name != 'pull_request' && steps.deploy_first.outcome == 'failure'
+        run: sleep 15
+      - name: Retry deployment 1
+        if: github.event_name != 'pull_request' && steps.deploy_first.outcome == 'failure'
+        id: deploy_second
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Wait before retry 2
+        if: github.event_name != 'pull_request' && steps.deploy_second.outcome == 'failure'
+        run: sleep 45
+      - name: Retry deployment 2
+        if: github.event_name != 'pull_request' && steps.deploy_second.outcome == 'failure'
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
