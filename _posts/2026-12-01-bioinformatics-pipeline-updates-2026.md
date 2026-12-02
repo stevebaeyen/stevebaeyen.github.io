@@ -13,7 +13,7 @@ Over the past months I have been revisiting several of my bacterial-genomics Sna
 
 A substantial part of that work has focused on my Illumina bacterial genome assembly pipeline, but the same principles are now being applied across my Nanopore and other genomics workflows.
 
-![Genomics workflows for Illumina, Nanopore, and phage data, from Snakemake assembly through quality control and reporting](/assets/img/pipeline_updates.png)
+<img src="/assets/img/pipeline_updates.png" alt="Genomics workflows for Illumina, Nanopore, and phage data, from Snakemake assembly through quality control and reporting" style="max-width: 600px; width: 100%;" />
 
 ## A major refresh of the Illumina bacterial assembly pipeline
 
@@ -34,7 +34,7 @@ One of the biggest recent changes has been a systematic refresh of the underlyin
 
 The current pipeline report consequently contains **15 different tools**, covering read QC, contamination screening, assembly, genome-quality assessment, and taxonomic verification.
 
-Updating these tools is more than cosmetic. Tools such as CheckM2, QUAST, and skANI directly contribute to decisions about whether an assembly is suitable for downstream comparative genomics. Keeping those components reasonably current therefore matters for both reproducibility and scientific interpretation.
+Updating these tools is more than cosmetic. Tools such as CheckM2, QUAST, and skANI directly contribute to decisions about whether an assembly is suitable for downstream comparative genomics. Keeping those components reasonably current therefore matters for both reproducibility and scientific interpretation. Busco also runs offline now, to avoid problems with concurrent downloads.
 
 ## From hundreds of output files to one readable report
 
@@ -62,13 +62,13 @@ Reports can be generated in HTML, print-friendly HTML, PDF, and text formats. Th
 
 A workflow only becomes useful when it survives real datasets rather than a handful of demonstration FASTQ files.
 
-The [Illumina bacterial assembly workflow](https://gitlab.ilvo.be/genomics/wgs/illumina-bacterial-assembly-snakemake) has already been used in much larger analyses. One 2026 run processed **96 bacterial samples** in a single workflow execution, performing assembly, BUSCO analysis, CheckM2 QC, and skANI identification for the dataset.
+The [Illumina bacterial assembly workflow](https://gitlab.ilvo.be/genomics/wgs/illumina-bacterial-assembly-snakemake) has already been used in much larger analyses. One 2026 run processed **hundreds of bacterial samples** in a single workflow execution, performing assembly, BUSCO analysis, CheckM2 QC, and skANI identification for the dataset.
 
 That kind of routine batch processing is exactly why I originally moved these analyses into Snakemake. The computer should not need me to remember which of fifteen commands comes next.
 
 ## Nanopore workflows are evolving too
 
-The long-read side of the toolbox has also been changing. My [`nanopore_only_snakemake` workflow](https://gitlab.ilvo.be/stevebaeyen/nanopore_only_snakemake) provides a relatively fast route from Oxford Nanopore reads to bacterial assemblies, combining steps such as:
+The long-read side of the toolbox has also been changing. My [nanopore_only_snakemake workflow](https://gitlab.ilvo.be/stevebaeyen/nanopore_only_snakemake) provides a relatively fast route from Oxford Nanopore reads to bacterial assemblies, combining steps such as:
 
 **NanoPlot → Filtlong/Porechop → Flye → polishing → QUAST/BUSCO/CheckM2 → skANI → report**
 
@@ -76,13 +76,13 @@ In a recent practical dataset, my ONT workflow produced near-closed bacterial as
 
 But there is another problem with long-read assembly: relying on a single assembler.
 
-That led to the development of my [`nanopore_autocycler_snakemake` workflow](https://gitlab.ilvo.be/stevebaeyen/nanopore_autocycler_snakemake).
+That led to the development of my [nanopore_autocycler_snakemake workflow](https://gitlab.ilvo.be/stevebaeyen/nanopore_autocycler_snakemake).
 
 ## Consensus assembly with Autocycler
 
-Instead of asking **which assembler is best?**, Autocycler provides a framework for combining multiple long-read assemblies into a consensus. That is particularly attractive for bacterial genomics, where chromosomes and plasmids can behave differently between assemblers.
+Instead of asking "**which assembler is best?**", Autocycler provides a framework for combining multiple long-read assemblies into a consensus. That is particularly attractive for bacterial genomics, where chromosomes and plasmids can behave differently between assemblers.
 
-My Snakemake implementation automates this approach together with the surrounding QC and reporting steps. The workflow is still being actively maintained: its Conda environments were updated again to the latest 0.8.1 versionat the end of November 2026.
+My Snakemake implementation automates this approach together with the surrounding QC and reporting steps. The workflow is still being actively maintained: its Conda environments were updated again to the latest 0.8.1 version at the end of November 2026.
 
 For me this represents an important change in how I think about bacterial assembly. The goal is no longer simply:
 
@@ -141,7 +141,7 @@ And that might be the most important upgrade of all.
 
 I'm also considering migrating some of my existing or new workflows to Nextflow. This would allow me to leverage its strong support for reproducible and scalable pipeline execution, while still maintaining the same principles of environment management and version tracking.
 
-I wonder what the user of my workflows and readers of this blog will think about these changes. Will they appreciate the increased focus on maintainability and reproducibility, or will it be seen as an unnecessary complication? Tell me in the comments or email me directly!
+I wonder what the users of my workflows and readers of this blog will think about these changes. Will they appreciate the increased focus on maintainability and reproducibility, or will it be seen as an unnecessary complication? Tell me in the comments or email me directly!
 
 Ultimately, my goal is to make bioinformatics pipelines that are not only scientifically robust but also easier to maintain and extend over time. If that means adopting new tools or practices, I am willing to take that step.
 
